@@ -283,6 +283,16 @@ config XEN_BLKDEV_FRONTEND
 	  block device driver.  It communicates with a back-end driver
 	  in another domain which drives the actual block device.
 
+config XEN_VBLK_FRONTEND
+	tristate "Xen custom vblk block device frontend"
+	depends on XEN
+	default y
+	select XEN_XENBUS_FRONTEND
+	help
+	  Frontend for the custom "vblk" protocol (vblkif.h), paired with
+	  the userspace backend_vblk.c class in xen-pvbackend on PVM - not
+	  the real Xen blkif protocol. See xen-pvbackend's README_BLK.md.
+
 config XEN_BLKDEV_BACKEND
 	tristate "Xen block-device backend driver"
 	depends on XEN_BACKEND

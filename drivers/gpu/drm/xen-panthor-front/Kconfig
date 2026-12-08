@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config DRM_XEN_PANTHOR_FRONTEND
+	bool "Xen Panthor ioctl-forwarding frontend"
+	depends on XEN && DRM
+	select XEN_XENBUS_FRONTEND
+	select DRM_GEM_SHMEM_HELPER
+	help
+	  Forwards the Panthor DRM ioctl ABI to a Xen PV backend on the
+	  driver domain, exposing /dev/dri/renderD* as a render-only
+	  node named "panthor".

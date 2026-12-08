@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config XEN_CONTROLS
+	bool "Xen paravirtualized clk/gpio/regulator/reset control (xen-control)"
+	depends on XEN
+	help
+	  Common protocol and ring support for xen-control, which lets a
+	  guest domain operate specific host-owned clocks, GPIO lines,
+	  regulators, and reset lines via a paravirtualized frontend/backend
+	  pair instead of being handed the real controller hardware
+	  directly. The backend decides, per resource, whether a request is
+	  honoured at all - a guest can only ever address the small set of
+	  virtual ids the backend's own device tree chose to expose.
+
+	  Selecting this alone builds nothing; also enable
+	  XEN_CONTROL_FE on a guest that consumes resources, or
+	  XEN_CONTROL_BE on the domain that owns the real hardware.
+
+config XEN_CONTROL_FE
+	bool "Xen control frontend (guest side)"
+	depends on XEN_CONTROLS
+	select XEN_XENBUS_FRONTEND
+	help
+	  Guest-side half of xen-control. Say Y on a domain that has been
+	  granted specific clk/gpio/regulator/reset resources by another
+	  domain's xen-control backend.
+
+config XEN_CONTROL_BE
+	bool "Xen control backend (host side)"
+	depends on XEN_CONTROLS && XEN_BACKEND
+	help
+	  Host-side half of xen-control. Say Y on the domain that owns the
+	  real clk/gpio/regulator/reset hardware and grants scoped access to
+	  specific resources to other domains.

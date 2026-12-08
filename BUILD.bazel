@@ -1276,6 +1276,17 @@ kernel_build(
     makefile = ":Makefile",
 )
 
+# Project Astra Rk
+kernel_build(
+    name = "astra_rk",
+    outs = ["arch/arm64/boot/Image"],
+    arch = "arm64",
+    defconfig = "arch/arm64/configs/android_orangepi5_defconfig_xen",
+    make_goals = ["Image"],
+    check_defconfig = "disabled",
+    makefile = ":Makefile",
+)
+
 # Rockchip rk3566 - OrangePi 3b v2.1 (and siblings) build config
 kernel_build(
     name = "opi3b",

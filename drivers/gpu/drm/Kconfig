@@ -368,6 +368,10 @@ source "drivers/gpu/drm/tve200/Kconfig"
 
 source "drivers/gpu/drm/xen/Kconfig"
 
+source "drivers/gpu/drm/xen-panthor-front/Kconfig"
+
+source "drivers/gpu/drm/xen-vdrm-front/Kconfig"
+
 source "drivers/gpu/drm/vboxvideo/Kconfig"
 
 source "drivers/gpu/drm/lima/Kconfig"

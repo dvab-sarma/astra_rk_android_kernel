@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config DRM_XEN_VDRM_FRONTEND
+	bool "Xen virtual DRM/KMS frontend"
+	depends on XEN && DRM
+	select XEN_XENBUS_FRONTEND
+	select DRM_GEM_SHMEM_HELPER
+	select DRM_KMS_HELPER
+	select VIDEOMODE_HELPERS
+	help
+	  Local fake KMS card for Android scanout. Connector type and
+	  mode come from the PVM vdrm backend (displaycfg.xml via DBS).
